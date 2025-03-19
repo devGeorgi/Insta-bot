@@ -1,0 +1,223 @@
+2025-03-20 00:07:33,843 - INFO - Successfully connected to existing Chrome session
+2025-03-20 00:07:33,860 - INFO - Current page: https://www.instagram.com/p/DHI5K0UI6pm/
+2025-03-20 00:07:33,867 - INFO - Loaded 74 mentions from hashtags.txt
+2025-03-20 00:07:33,867 - INFO - Starting comment sequence with 74 mentions
+2025-03-20 00:07:33,867 - INFO - Will post 1 mention(s) per comment with ~450 seconds delay
+2025-03-20 00:07:33,867 - INFO - Posting batch 1/74
+2025-03-20 00:07:34,225 - INFO - Trying selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:07:34,638 - INFO - Successfully found and clicked using selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:07:36,811 - INFO - Entered comment using standard send_keys
+2025-03-20 00:07:39,174 - INFO - Trying post button selector: //form[contains(@class, 'x1i10hfl')]//div[contains(@class, 'x1i10hfl')][text()='Post']
+2025-03-20 00:07:44,310 - WARNING - Post button selector //form[contains(@class, 'x1i10hfl')]//div[contains(@class, 'x1i10hfl')][text()='Post'] failed: Message: 
+Stacktrace:
+	GetHandleVerifier [0x00007FF75250FE65+26629]
+	(No symbol) [0x00007FF752476030]
+	(No symbol) [0x00007FF75230931A]
+	(No symbol) [0x00007FF75235F8E7]
+	(No symbol) [0x00007FF75235FB1C]
+	(No symbol) [0x00007FF7523B34A7]
+	(No symbol) [0x00007FF752387AEF]
+	(No symbol) [0x00007FF7523B0169]
+	(No symbol) [0x00007FF752387883]
+	(No symbol) [0x00007FF752350550]
+	(No symbol) [0x00007FF752351803]
+	GetHandleVerifier [0x00007FF7528672DD+3529853]
+	GetHandleVerifier [0x00007FF75287DA42+3621858]
+	GetHandleVerifier [0x00007FF7528724F3+3575443]
+	GetHandleVerifier [0x00007FF7525DB79A+860474]
+	(No symbol) [0x00007FF7524808AF]
+	(No symbol) [0x00007FF75247CBE4]
+	(No symbol) [0x00007FF75247CD86]
+	(No symbol) [0x00007FF75246C2E9]
+	BaseThreadInitThunk [0x00007FFAF109E8D7+23]
+	RtlUserThreadStart [0x00007FFAF205BF6C+44]
+
+2025-03-20 00:07:44,310 - INFO - Trying post button selector: //button[text()='Post']
+2025-03-20 00:07:49,446 - WARNING - Post button selector //button[text()='Post'] failed: Message: 
+Stacktrace:
+	GetHandleVerifier [0x00007FF75250FE65+26629]
+	(No symbol) [0x00007FF752476030]
+	(No symbol) [0x00007FF75230931A]
+	(No symbol) [0x00007FF75235F8E7]
+	(No symbol) [0x00007FF75235FB1C]
+	(No symbol) [0x00007FF7523B34A7]
+	(No symbol) [0x00007FF752387AEF]
+	(No symbol) [0x00007FF7523B0169]
+	(No symbol) [0x00007FF752387883]
+	(No symbol) [0x00007FF752350550]
+	(No symbol) [0x00007FF752351803]
+	GetHandleVerifier [0x00007FF7528672DD+3529853]
+	GetHandleVerifier [0x00007FF75287DA42+3621858]
+	GetHandleVerifier [0x00007FF7528724F3+3575443]
+	GetHandleVerifier [0x00007FF7525DB79A+860474]
+	(No symbol) [0x00007FF7524808AF]
+	(No symbol) [0x00007FF75247CBE4]
+	(No symbol) [0x00007FF75247CD86]
+	(No symbol) [0x00007FF75246C2E9]
+	BaseThreadInitThunk [0x00007FFAF109E8D7+23]
+	RtlUserThreadStart [0x00007FFAF205BF6C+44]
+
+2025-03-20 00:07:49,446 - INFO - Trying post button selector: //div[text()='Post']
+2025-03-20 00:07:49,588 - INFO - Successfully clicked post button using selector: //div[text()='Post']
+2025-03-20 00:07:52,945 - INFO - Comment posted: @pappoulinaki_sof
+2025-03-20 00:07:52,947 - INFO - Successfully posted batch 1
+2025-03-20 00:07:52,957 - INFO - Waiting for 455.7 seconds before next comment...
+2025-03-20 00:22:31,595 - INFO - Successfully connected to existing Chrome session
+2025-03-20 00:22:31,611 - INFO - Current page: https://www.instagram.com/p/DHI5K0UI6pm/
+2025-03-20 00:22:31,611 - INFO - Loaded 74 mentions from hashtags.txt
+2025-03-20 00:22:31,611 - INFO - Starting comment sequence with 74 mentions
+2025-03-20 00:22:31,611 - INFO - Will post 1 mention(s) per comment with ~450 seconds delay
+2025-03-20 00:22:31,620 - INFO - Posting batch 1/74
+2025-03-20 00:22:31,620 - INFO - Trying selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:22:31,733 - INFO - Successfully found and clicked using selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:22:33,884 - INFO - Entered comment using standard send_keys
+2025-03-20 00:22:35,885 - INFO - Trying post button selector: //form[contains(@class, 'x1i10hfl')]//div[contains(@class, 'x1i10hfl')][text()='Post']
+2025-03-20 00:22:41,016 - WARNING - Post button selector //form[contains(@class, 'x1i10hfl')]//div[contains(@class, 'x1i10hfl')][text()='Post'] failed: Message: 
+Stacktrace:
+	GetHandleVerifier [0x00007FF75250FE65+26629]
+	(No symbol) [0x00007FF752476030]
+	(No symbol) [0x00007FF75230931A]
+	(No symbol) [0x00007FF75235F8E7]
+	(No symbol) [0x00007FF75235FB1C]
+	(No symbol) [0x00007FF7523B34A7]
+	(No symbol) [0x00007FF752387AEF]
+	(No symbol) [0x00007FF7523B0169]
+	(No symbol) [0x00007FF752387883]
+	(No symbol) [0x00007FF752350550]
+	(No symbol) [0x00007FF752351803]
+	GetHandleVerifier [0x00007FF7528672DD+3529853]
+	GetHandleVerifier [0x00007FF75287DA42+3621858]
+	GetHandleVerifier [0x00007FF7528724F3+3575443]
+	GetHandleVerifier [0x00007FF7525DB79A+860474]
+	(No symbol) [0x00007FF7524808AF]
+	(No symbol) [0x00007FF75247CBE4]
+	(No symbol) [0x00007FF75247CD86]
+	(No symbol) [0x00007FF75246C2E9]
+	BaseThreadInitThunk [0x00007FFAF109E8D7+23]
+	RtlUserThreadStart [0x00007FFAF205BF6C+44]
+
+2025-03-20 00:22:41,017 - INFO - Trying post button selector: //button[text()='Post']
+2025-03-20 00:22:46,148 - WARNING - Post button selector //button[text()='Post'] failed: Message: 
+Stacktrace:
+	GetHandleVerifier [0x00007FF75250FE65+26629]
+	(No symbol) [0x00007FF752476030]
+	(No symbol) [0x00007FF75230931A]
+	(No symbol) [0x00007FF75235F8E7]
+	(No symbol) [0x00007FF75235FB1C]
+	(No symbol) [0x00007FF7523B34A7]
+	(No symbol) [0x00007FF752387AEF]
+	(No symbol) [0x00007FF7523B0169]
+	(No symbol) [0x00007FF752387883]
+	(No symbol) [0x00007FF752350550]
+	(No symbol) [0x00007FF752351803]
+	GetHandleVerifier [0x00007FF7528672DD+3529853]
+	GetHandleVerifier [0x00007FF75287DA42+3621858]
+	GetHandleVerifier [0x00007FF7528724F3+3575443]
+	GetHandleVerifier [0x00007FF7525DB79A+860474]
+	(No symbol) [0x00007FF7524808AF]
+	(No symbol) [0x00007FF75247CBE4]
+	(No symbol) [0x00007FF75247CD86]
+	(No symbol) [0x00007FF75246C2E9]
+	BaseThreadInitThunk [0x00007FFAF109E8D7+23]
+	RtlUserThreadStart [0x00007FFAF205BF6C+44]
+
+2025-03-20 00:22:46,148 - INFO - Trying post button selector: //div[text()='Post']
+2025-03-20 00:22:46,282 - INFO - Successfully clicked post button using selector: //div[text()='Post']
+2025-03-20 00:22:49,291 - INFO - Comment posted: @pappoulinaki_sof
+2025-03-20 00:22:49,291 - INFO - Successfully posted batch 1
+2025-03-20 00:22:49,293 - INFO - Started countdown: 491 seconds
+2025-03-20 00:24:31,535 - INFO - Successfully connected to existing Chrome session
+2025-03-20 00:24:31,544 - INFO - Current page: https://www.instagram.com/p/DHI5K0UI6pm/
+2025-03-20 00:24:31,544 - INFO - Loaded 74 mentions from hashtags.txt
+2025-03-20 00:24:31,548 - INFO - Starting comment sequence with 74 mentions
+2025-03-20 00:24:31,548 - INFO - Will post 1 mention(s) per comment with ~450 seconds delay
+2025-03-20 00:24:31,548 - INFO - Posting batch 1/74
+2025-03-20 00:24:31,548 - INFO - Trying selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:24:31,648 - INFO - Successfully found and clicked using selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:24:33,834 - INFO - Entered comment using standard send_keys
+2025-03-20 00:24:35,836 - INFO - Trying post button selector: //form[contains(@class, 'x1i10hfl')]//div[contains(@class, 'x1i10hfl')][text()='Post']
+2025-03-20 00:24:40,975 - WARNING - Post button selector //form[contains(@class, 'x1i10hfl')]//div[contains(@class, 'x1i10hfl')][text()='Post'] failed: Message: 
+Stacktrace:
+	GetHandleVerifier [0x00007FF75250FE65+26629]
+	(No symbol) [0x00007FF752476030]
+	(No symbol) [0x00007FF75230931A]
+	(No symbol) [0x00007FF75235F8E7]
+	(No symbol) [0x00007FF75235FB1C]
+	(No symbol) [0x00007FF7523B34A7]
+	(No symbol) [0x00007FF752387AEF]
+	(No symbol) [0x00007FF7523B0169]
+	(No symbol) [0x00007FF752387883]
+	(No symbol) [0x00007FF752350550]
+	(No symbol) [0x00007FF752351803]
+	GetHandleVerifier [0x00007FF7528672DD+3529853]
+	GetHandleVerifier [0x00007FF75287DA42+3621858]
+	GetHandleVerifier [0x00007FF7528724F3+3575443]
+	GetHandleVerifier [0x00007FF7525DB79A+860474]
+	(No symbol) [0x00007FF7524808AF]
+	(No symbol) [0x00007FF75247CBE4]
+	(No symbol) [0x00007FF75247CD86]
+	(No symbol) [0x00007FF75246C2E9]
+	BaseThreadInitThunk [0x00007FFAF109E8D7+23]
+	RtlUserThreadStart [0x00007FFAF205BF6C+44]
+
+2025-03-20 00:24:40,975 - INFO - Trying post button selector: //button[text()='Post']
+2025-03-20 00:24:46,114 - WARNING - Post button selector //button[text()='Post'] failed: Message: 
+Stacktrace:
+	GetHandleVerifier [0x00007FF75250FE65+26629]
+	(No symbol) [0x00007FF752476030]
+	(No symbol) [0x00007FF75230931A]
+	(No symbol) [0x00007FF75235F8E7]
+	(No symbol) [0x00007FF75235FB1C]
+	(No symbol) [0x00007FF7523B34A7]
+	(No symbol) [0x00007FF752387AEF]
+	(No symbol) [0x00007FF7523B0169]
+	(No symbol) [0x00007FF752387883]
+	(No symbol) [0x00007FF752350550]
+	(No symbol) [0x00007FF752351803]
+	GetHandleVerifier [0x00007FF7528672DD+3529853]
+	GetHandleVerifier [0x00007FF75287DA42+3621858]
+	GetHandleVerifier [0x00007FF7528724F3+3575443]
+	GetHandleVerifier [0x00007FF7525DB79A+860474]
+	(No symbol) [0x00007FF7524808AF]
+	(No symbol) [0x00007FF75247CBE4]
+	(No symbol) [0x00007FF75247CD86]
+	(No symbol) [0x00007FF75246C2E9]
+	BaseThreadInitThunk [0x00007FFAF109E8D7+23]
+	RtlUserThreadStart [0x00007FFAF205BF6C+44]
+
+2025-03-20 00:24:46,114 - INFO - Trying post button selector: //div[text()='Post']
+2025-03-20 00:24:46,266 - INFO - Successfully clicked post button using selector: //div[text()='Post']
+2025-03-20 00:24:49,270 - INFO - Comment posted: @pappoulinaki_sof
+2025-03-20 00:24:49,270 - INFO - Successfully posted batch 1
+2025-03-20 00:24:49,271 - INFO - Started countdown: 394 seconds
+2025-03-20 00:28:22,667 - INFO - Successfully connected to existing Chrome session
+2025-03-20 00:28:22,686 - INFO - Current page: https://www.instagram.com/p/DHI5K0UI6pm/
+2025-03-20 00:28:22,686 - INFO - Loaded 74 mentions from hashtags.txt
+2025-03-20 00:28:22,686 - INFO - Starting comment sequence with 74 mentions
+2025-03-20 00:28:22,686 - INFO - Will post 1 mention(s) per comment with ~450 seconds delay
+2025-03-20 00:28:22,686 - INFO - Posting batch 1/74
+2025-03-20 00:28:22,686 - INFO - Trying selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:28:22,796 - INFO - Successfully found and clicked using selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:28:24,943 - INFO - Entered comment using standard send_keys
+2025-03-20 00:28:26,946 - INFO - Trying post button selector: //div[text()='Post']
+2025-03-20 00:28:27,153 - INFO - Successfully clicked post button using selector: //div[text()='Post']
+2025-03-20 00:28:30,157 - INFO - Comment posted: @pappoulinaki_sof
+2025-03-20 00:28:30,157 - INFO - Successfully posted batch 1
+2025-03-20 00:28:30,157 - INFO - Started countdown: 418 seconds
+2025-03-20 00:28:49,174 - INFO - Countdown notification: 400 seconds remaining
+2025-03-20 00:30:29,240 - INFO - Countdown notification: 300 seconds remaining
+2025-03-20 00:32:09,305 - INFO - Countdown notification: 200 seconds remaining
+2025-03-20 00:36:03,783 - INFO - Successfully connected to existing Chrome session
+2025-03-20 00:36:03,783 - INFO - Current page: https://www.instagram.com/p/DHI5K0UI6pm/
+2025-03-20 00:36:03,783 - INFO - Loaded 35 mentions from hashtags.txt
+2025-03-20 00:36:03,783 - INFO - Starting comment sequence with 35 mentions
+2025-03-20 00:36:03,783 - INFO - Will post 1 mention(s) per comment with ~450 seconds delay
+2025-03-20 00:36:03,798 - INFO - Posting batch 1/35
+2025-03-20 00:36:03,798 - INFO - Trying selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:36:03,900 - INFO - Successfully found and clicked using selector: //textarea[@placeholder='Add a comment…']
+2025-03-20 00:36:06,032 - INFO - Entered comment using standard send_keys
+2025-03-20 00:36:08,046 - INFO - Trying post button selector: //div[text()='Post']
+2025-03-20 00:36:08,166 - INFO - Successfully clicked post button using selector: //div[text()='Post']
+2025-03-20 00:36:11,168 - INFO - Comment posted: @pappoulinaki_sof
+2025-03-20 00:36:11,168 - INFO - Successfully posted batch 1
+2025-03-20 00:36:11,168 - INFO - Started countdown: 526 seconds
