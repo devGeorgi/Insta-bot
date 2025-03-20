@@ -259,12 +259,18 @@ class InstagramBot:
         """
         # Keep track of cycles completed
         cycle_count = 0
+        # Store the original mentions list for wrapping
+        all_mentions = []
+        # Position to start next cycle from
+        next_start_position = 0
         
         while True:
-            mentions = self.load_mentions(mentions_file)
-            if not mentions:
-                logging.error("No mentions loaded, exiting...")
-                return
+            # Only load mentions from file on the first run or if we don't have them already
+            if not all_mentions:
+                all_mentions = self.load_mentions(mentions_file)
+                if not all_mentions:
+                    logging.error("No mentions loaded, exiting...")
+                    return
             
             cycle_count += 1
             if cycle_count > 1:
@@ -272,17 +278,27 @@ class InstagramBot:
                 logging.info(f"Starting cycle #{cycle_count} through the mentions list")
             
             try:
-                logging.info(f"Starting comment sequence with {len(mentions)} mentions")
-                logging.info(f"Will post {number_of_tags} mention(s) per comment with ~{time_delay} seconds delay")
+                # For continuous operation with wrap-around at end of list
+                mentions_count = len(all_mentions)
+                logging.info(f"Working with {mentions_count} total mentions, starting at position {next_start_position}")
                 
-                # Process mentions in batches
-                for i in range(0, len(mentions), number_of_tags):
-                    # Get the current batch of mentions
-                    batch = mentions[i:i+number_of_tags]
+                # Number of complete batches we can make
+                total_batches = (mentions_count + number_of_tags - 1) // number_of_tags
+                
+                # Create a circular version of the mentions list to handle wrap-around
+                # This duplicates the list so we can easily handle the wrap-around case
+                circular_mentions = all_mentions + all_mentions
+                
+                # Process mentions in batches, starting from the next_start_position
+                for batch_index in range(total_batches):
+                    # Calculate the start index for this batch
+                    start_idx = (next_start_position + batch_index * number_of_tags) % mentions_count
+                    
+                    # Get the current batch of mentions, wrapping around if needed
+                    batch = circular_mentions[start_idx:start_idx + number_of_tags]
                     
                     # Show progress
-                    total_batches = (len(mentions) + number_of_tags - 1) // number_of_tags
-                    current_batch = i // number_of_tags + 1
+                    current_batch = batch_index + 1
                     
                     if cycle_count > 1:
                         print(f"\n🔄 Posting batch {current_batch}/{total_batches} (cycle #{cycle_count})")
@@ -291,6 +307,10 @@ class InstagramBot:
                         print(f"\n🔄 Posting batch {current_batch}/{total_batches}")
                         logging.info(f"Posting batch {current_batch}/{total_batches}")
                     
+                    # Log which mentions we're using
+                    mention_indices = [(start_idx + i) % mentions_count for i in range(len(batch))]
+                    logging.info(f"Using mentions at indices: {mention_indices} - {batch}")
+                    
                     # Post the comment
                     success = self.comment_with_mentions(batch)
                     
@@ -298,10 +318,14 @@ class InstagramBot:
                         print(f"✅ Successfully posted batch {current_batch}")
                         logging.info(f"Successfully posted batch {current_batch}")
                         
+                        # Update the next start position for the next cycle
+                        next_start_position = (start_idx + number_of_tags) % mentions_count
+                        
                         # Only wait if there are more batches to process or if we're looping forever
-                        if i + number_of_tags < len(mentions) or (loop_forever and i + number_of_tags >= len(mentions)):
-                            # Add random variation to the delay time (±20%)
-                            variation = random.uniform(0.8, 1.2)
+                        more_batches = batch_index < total_batches - 1
+                        if more_batches or loop_forever:
+                            # Add random variation to the delay time (±100%)
+                            variation = random.uniform(1, 2)
                             actual_delay = time_delay * variation
                             
                             # Use countdown timer instead of simple sleep
@@ -309,12 +333,15 @@ class InstagramBot:
                     else:
                         print(f"❌ Failed to post batch {current_batch}, will try the next batch")
                         logging.error(f"Failed to post batch {current_batch}, will try the next batch")
+                        # Update the next start position for the next cycle
+                        next_start_position = (start_idx + number_of_tags) % mentions_count
                         # Wait for a shorter time before retrying
                         print(f"⏳ Waiting 30 seconds before trying next batch...")
                         time.sleep(30)
                 
                 print(f"\n🎉 Completed all {total_batches} batches in cycle #{cycle_count}!")
                 logging.info(f"Completed all {total_batches} batches in cycle #{cycle_count}")
+                logging.info(f"Next cycle will start at position {next_start_position}")
                 
                 # If not looping forever, break out of the while loop
                 if not loop_forever:
@@ -333,8 +360,8 @@ class InstagramBot:
 if __name__ == "__main__":
     # Configuration
     MENTIONS_FILE = "hashtags.txt"  # Your file with @ mentions
-    NUMBER_OF_TAGS = 1              # Number of mentions per comment
-    TIME_DELAY = 450                # 7.5 minutes between comments
+    NUMBER_OF_TAGS = 3              # Number of mentions per comment
+    TIME_DELAY = 300                # 5 minutes between comments
     LOOP_FOREVER = True             # Set to True to keep cycling through the mentions indefinitely
     
     # Instructions for starting Chrome with debugging port
