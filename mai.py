@@ -206,46 +206,55 @@ class InstagramBot:
     
     def countdown_sleep(self, total_seconds):
         """
-        Sleep with countdown notifications at specific intervals
+        Sleep with countdown notifications at exact minute marks
         
         Args:
             total_seconds (float): Total time to sleep in seconds
         """
-        # Notification thresholds in seconds
-        notification_points = [400, 300, 200, 100]
-        
-        # Convert to integer for easier comparison
+        # Convert to integer for easier display
         total_seconds_int = int(total_seconds)
+        
+        # Calculate minutes and seconds for display
+        initial_minutes = total_seconds_int // 60
+        initial_seconds = total_seconds_int % 60
+        
+        # Log the total waiting time with exact seconds
+        time_display = f"{initial_minutes} minutes and {initial_seconds} seconds" if initial_minutes > 0 else f"{initial_seconds} seconds"
+        print(f"\n⏳ Waiting for {time_display} ({total_seconds_int} seconds) until next comment...")
+        logging.info(f"Started countdown: {time_display} ({total_seconds_int} seconds)")
         
         start_time = time.time()
         elapsed = 0
         
-        # Log the total waiting time
-        print(f"\n⏳ Waiting for {total_seconds_int} seconds until next comment...")
-        logging.info(f"Started countdown: {total_seconds_int} seconds")
+        # Calculate minute thresholds for notifications (7 min, 6 min, 5 min, etc.)
+        minute_thresholds = []
+        for i in range(initial_minutes, 0, -1):
+            minute_thresholds.append(i * 60)
         
-        # Filter notification points that are less than total_seconds
-        valid_notifications = [p for p in notification_points if p < total_seconds_int]
+        # Keep track of which thresholds we've already notified for
+        notified_thresholds = set()
         
         while elapsed < total_seconds:
-            # Sleep in small increments to check for notification points
+            # Sleep in small increments
             time.sleep(1)
             elapsed = time.time() - start_time
             remaining = total_seconds - elapsed
             
-            # Check if we've reached a notification point
-            for point in valid_notifications[:]:
-                if remaining <= point and point in valid_notifications:
-                    minutes = int(point / 60)
-                    seconds = point % 60
-                    time_str = f"{minutes} minutes" if minutes > 0 else f"{seconds} seconds"
+            # Check if we've crossed any minute threshold
+            for threshold in minute_thresholds:
+                if remaining <= threshold and threshold not in notified_thresholds:
+                    # We just crossed this minute threshold
+                    minutes = threshold // 60
                     
-                    # Print notification with eye-catching format
-                    print(f"⏰ {point} seconds remaining ({time_str})")
-                    logging.info(f"Countdown notification: {point} seconds remaining")
+                    # Create minute notification at exact threshold
+                    print(f"⏰ {minutes} minutes remaining ({threshold} seconds)")
+                    logging.info(f"Countdown notification: {minutes} minutes remaining ({threshold} seconds)")
                     
-                    # Remove this point so we don't notify again
-                    valid_notifications.remove(point)
+                    # Mark this threshold as notified
+                    notified_thresholds.add(threshold)
+                    
+                    # No need to check other thresholds this iteration
+                    break
     
     def run_comment_sequence(self, mentions_file, number_of_tags=1, time_delay=450, loop_forever=True):
         """
