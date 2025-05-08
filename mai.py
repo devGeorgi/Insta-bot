@@ -1,9 +1,6 @@
-# File: mai_revised_v3.py (Faster Waits)
-
 import time
 import random
 import logging
-import os
 import sys
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -19,7 +16,7 @@ from selenium.common.exceptions import (
     ElementNotInteractableException
 )
 
-# --- Logging setup (identical) ---
+# --- Logging setup  ---
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
@@ -607,7 +604,7 @@ if __name__ == "__main__":
     # --- Configuration ---
     MENTIONS_FILE = "hashtags.txt"
     NUMBER_OF_TAGS = 2
-    TIME_DELAY = 360 # Base delay in seconds (e.g., 360 = 6 minutes) BETWEEN SUCCESSFUL COMMENTS
+    TIME_DELAY = 300 # Base delay in seconds (e.g., 360 = 6 minutes) BETWEEN SUCCESSFUL COMMENTS
     LOOP_FOREVER = True
     # ---------------------
 
@@ -627,7 +624,7 @@ if __name__ == "__main__":
     print("1. Close ALL existing Chrome windows/processes.")
     print("2. Open Command Prompt or Terminal.")
     print("3. Run Chrome with remote debugging enabled on port 9222:")
-    print('   (Windows Example) "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --remote-debugging-port=9222')
+    print('   (Windows Example) & "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222')
     print('   (Mac Example)     /Applications/Google\\ Chrome.app/Contents/MacOS/Google\\ Chrome --remote-debugging-port=9222')
     print('   (Linux Example)   google-chrome --remote-debugging-port=9222')
     print("   (Adjust the path to your Chrome executable if needed)")
